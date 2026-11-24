@@ -37,8 +37,8 @@ done_all() {  # done_all <run> <subjects,csv>: every subject has a per-subject c
 
 if [[ "${1:-}" == "--status" ]]; then
   for gi in "${!GROUPS_[@]}"; do for m in $MODELS; do
-    run="test_${m}_g$((gi+1))"; n=$(ls "runs/$run/per_subject" 2>/dev/null | wc -l)
-    last=$(tr '\r' '\n' < "runs/$run/run.log" 2>/dev/null | grep running_acc | tail -1 | sed 's/.*| //' || true)
+    run="test_${m}_g$((gi+1))"; n=$( (ls "runs/$run/per_subject" 2>/dev/null || true) | wc -l)
+    last=""; [[ -f "runs/$run/run.log" ]] && last=$( (tr '\r' '\n' < "runs/$run/run.log" | grep running_acc || true) | tail -1 | sed 's/.*| //')
     echo "group $((gi+1)) $m: $n/5 subjects  $last"
   done; done
   exit 0
