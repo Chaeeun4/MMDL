@@ -1,0 +1,1040 @@
+{
+  "num_results": 1730,
+  "num_subjects": 30,
+  "overall_percent": 53.59172932501799,
+  "micro_percent": 53.46820809248555,
+  "official_percent": 67.4,
+  "delta": -13.808270674982019,
+  "table": [
+    {
+      "no": 1,
+      "subject": "Accounting",
+      "num": 58,
+      "correct": 43,
+      "accuracy": 0.7413793103448276,
+      "seconds": 638.9143872689456,
+      "tok_mean": 2853.0689655172414,
+      "tok_max": 32295,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 2,
+      "subject": "Agriculture",
+      "num": 60,
+      "correct": 16,
+      "accuracy": 0.26666666666666666,
+      "seconds": 93.95573147386312,
+      "tok_mean": 492.51666666666665,
+      "tok_max": 1281,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 3,
+      "subject": "Architecture_and_Engineering",
+      "num": 60,
+      "correct": 26,
+      "accuracy": 0.43333333333333335,
+      "seconds": 5147.314851116389,
+      "tok_mean": 16683.383333333335,
+      "tok_max": 32513,
+      "length_stops": 18,
+      "pred_none": 0
+    },
+    {
+      "no": 4,
+      "subject": "Art",
+      "num": 53,
+      "correct": 31,
+      "accuracy": 0.5849056603773585,
+      "seconds": 635.7065933793783,
+      "tok_mean": 1681.566037735849,
+      "tok_max": 31986,
+      "length_stops": 2,
+      "pred_none": 0
+    },
+    {
+      "no": 5,
+      "subject": "Art_Theory",
+      "num": 55,
+      "correct": 35,
+      "accuracy": 0.6363636363636364,
+      "seconds": 508.8344521988183,
+      "tok_mean": 1052.3818181818183,
+      "tok_max": 31086,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 6,
+      "subject": "Basic_Medical_Science",
+      "num": 52,
+      "correct": 28,
+      "accuracy": 0.5384615384615384,
+      "seconds": 72.54753641039133,
+      "tok_mean": 755.5961538461538,
+      "tok_max": 4401,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 7,
+      "subject": "Biology",
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763,
+      "seconds": 1060.5759245455265,
+      "tok_mean": 3292.898305084746,
+      "tok_max": 32563,
+      "length_stops": 4,
+      "pred_none": 0
+    },
+    {
+      "no": 8,
+      "subject": "Chemistry",
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333,
+      "seconds": 1096.940380051732,
+      "tok_mean": 4069.733333333333,
+      "tok_max": 32562,
+      "length_stops": 4,
+      "pred_none": 0
+    },
+    {
+      "no": 9,
+      "subject": "Clinical_Medicine",
+      "num": 59,
+      "correct": 21,
+      "accuracy": 0.3559322033898305,
+      "seconds": 646.6902915555984,
+      "tok_mean": 1804.4745762711864,
+      "tok_max": 32594,
+      "length_stops": 2,
+      "pred_none": 0
+    },
+    {
+      "no": 10,
+      "subject": "Computer_Science",
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333,
+      "seconds": 1146.9993708711118,
+      "tok_mean": 4502.45,
+      "tok_max": 32609,
+      "length_stops": 4,
+      "pred_none": 0
+    },
+    {
+      "no": 11,
+      "subject": "Design",
+      "num": 60,
+      "correct": 36,
+      "accuracy": 0.6,
+      "seconds": 515.2047710008919,
+      "tok_mean": 1042.9833333333333,
+      "tok_max": 31973,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 12,
+      "subject": "Diagnostics_and_Laboratory_Medicine",
+      "num": 60,
+      "correct": 11,
+      "accuracy": 0.18333333333333332,
+      "seconds": 111.60234554298222,
+      "tok_mean": 932.9166666666666,
+      "tok_max": 4430,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 13,
+      "subject": "Economics",
+      "num": 59,
+      "correct": 42,
+      "accuracy": 0.711864406779661,
+      "seconds": 110.54559795558453,
+      "tok_mean": 1074.8474576271187,
+      "tok_max": 6266,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 14,
+      "subject": "Electronics",
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65,
+      "seconds": 3195.233305448666,
+      "tok_mean": 12492.016666666666,
+      "tok_max": 32512,
+      "length_stops": 9,
+      "pred_none": 0
+    },
+    {
+      "no": 15,
+      "subject": "Energy_and_Power",
+      "num": 58,
+      "correct": 25,
+      "accuracy": 0.43103448275862066,
+      "seconds": 3658.61499539949,
+      "tok_mean": 13115.103448275862,
+      "tok_max": 32558,
+      "length_stops": 13,
+      "pred_none": 0
+    },
+    {
+      "no": 16,
+      "subject": "Finance",
+      "num": 60,
+      "correct": 52,
+      "accuracy": 0.8666666666666667,
+      "seconds": 692.2075969949365,
+      "tok_mean": 3623.75,
+      "tok_max": 32171,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 17,
+      "subject": "Geography",
+      "num": 52,
+      "correct": 25,
+      "accuracy": 0.4807692307692308,
+      "seconds": 1063.9567016270012,
+      "tok_mean": 1598.0392156862745,
+      "tok_max": 10876,
+      "length_stops": 0,
+      "pred_none": 1
+    },
+    {
+      "no": 18,
+      "subject": "History",
+      "num": 56,
+      "correct": 27,
+      "accuracy": 0.48214285714285715,
+      "seconds": 48.279171507805586,
+      "tok_mean": 714.7678571428571,
+      "tok_max": 1721,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 19,
+      "subject": "Literature",
+      "num": 52,
+      "correct": 34,
+      "accuracy": 0.6538461538461539,
+      "seconds": 523.4442855026573,
+      "tok_mean": 1082.6538461538462,
+      "tok_max": 32570,
+      "length_stops": 1,
+      "pred_none": 1
+    },
+    {
+      "no": 20,
+      "subject": "Manage",
+      "num": 50,
+      "correct": 28,
+      "accuracy": 0.56,
+      "seconds": 580.2490358762443,
+      "tok_mean": 2691.06,
+      "tok_max": 32224,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 21,
+      "subject": "Marketing",
+      "num": 59,
+      "correct": 48,
+      "accuracy": 0.8135593220338984,
+      "seconds": 346.68231734260917,
+      "tok_mean": 2543.5593220338983,
+      "tok_max": 16049,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 22,
+      "subject": "Materials",
+      "num": 60,
+      "correct": 25,
+      "accuracy": 0.4166666666666667,
+      "seconds": 2772.0002758540213,
+      "tok_mean": 10347.983333333334,
+      "tok_max": 32556,
+      "length_stops": 9,
+      "pred_none": 0
+    },
+    {
+      "no": 23,
+      "subject": "Math",
+      "num": 60,
+      "correct": 38,
+      "accuracy": 0.6333333333333333,
+      "seconds": 712.4946841746569,
+      "tok_mean": 3830.0833333333335,
+      "tok_max": 32516,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 24,
+      "subject": "Mechanical_Engineering",
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763,
+      "seconds": 2573.2474367544055,
+      "tok_mean": 9066.864406779661,
+      "tok_max": 32492,
+      "length_stops": 9,
+      "pred_none": 0
+    },
+    {
+      "no": 25,
+      "subject": "Music",
+      "num": 60,
+      "correct": 17,
+      "accuracy": 0.2833333333333333,
+      "seconds": 2130.493260715157,
+      "tok_mean": 6442.966666666666,
+      "tok_max": 32650,
+      "length_stops": 9,
+      "pred_none": 0
+    },
+    {
+      "no": 26,
+      "subject": "Pharmacy",
+      "num": 57,
+      "correct": 38,
+      "accuracy": 0.6666666666666666,
+      "seconds": 662.1642712168396,
+      "tok_mean": 2420.4736842105262,
+      "tok_max": 32501,
+      "length_stops": 2,
+      "pred_none": 0
+    },
+    {
+      "no": 27,
+      "subject": "Physics",
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65,
+      "seconds": 569.9985286071897,
+      "tok_mean": 2331.983333333333,
+      "tok_max": 32317,
+      "length_stops": 1,
+      "pred_none": 0
+    },
+    {
+      "no": 28,
+      "subject": "Psychology",
+      "num": 60,
+      "correct": 24,
+      "accuracy": 0.4,
+      "seconds": 81.23423385620117,
+      "tok_mean": 877.4333333333333,
+      "tok_max": 3860,
+      "length_stops": 0,
+      "pred_none": 0
+    },
+    {
+      "no": 29,
+      "subject": "Public_Health",
+      "num": 58,
+      "correct": 39,
+      "accuracy": 0.6724137931034483,
+      "seconds": 954.5682575572282,
+      "tok_mean": 3890.844827586207,
+      "tok_max": 32507,
+      "length_stops": 3,
+      "pred_none": 0
+    },
+    {
+      "no": 30,
+      "subject": "Sociology",
+      "num": 54,
+      "correct": 28,
+      "accuracy": 0.5185185185185185,
+      "seconds": 53.607930643483996,
+      "tok_mean": 597.6851851851852,
+      "tok_max": 2517,
+      "length_stops": 0,
+      "pred_none": 0
+    }
+  ],
+  "by_question_type": {
+    "multiple-choice": {
+      "num": 1730,
+      "correct": 925,
+      "accuracy": 0.5346820809248555
+    }
+  },
+  "by_difficulty": {
+    "Medium": {
+      "num": 801,
+      "correct": 424,
+      "accuracy": 0.529338327091136
+    },
+    "Easy": {
+      "num": 528,
+      "correct": 338,
+      "accuracy": 0.6401515151515151
+    },
+    "Hard": {
+      "num": 401,
+      "correct": 163,
+      "accuracy": 0.40648379052369077
+    }
+  },
+  "by_img_type": {
+    "['Diagrams']": {
+      "num": 411,
+      "correct": 205,
+      "accuracy": 0.49878345498783455
+    },
+    "['Tables']": {
+      "num": 355,
+      "correct": 254,
+      "accuracy": 0.7154929577464789
+    },
+    "['Photographs']": {
+      "num": 150,
+      "correct": 65,
+      "accuracy": 0.43333333333333335
+    },
+    "['Plots and Charts']": {
+      "num": 141,
+      "correct": 82,
+      "accuracy": 0.5815602836879432
+    },
+    "['Paintings']": {
+      "num": 100,
+      "correct": 59,
+      "accuracy": 0.59
+    },
+    "['Chemical Structures']": {
+      "num": 63,
+      "correct": 32,
+      "accuracy": 0.5079365079365079
+    },
+    "['Sheet Music']": {
+      "num": 61,
+      "correct": 18,
+      "accuracy": 0.29508196721311475
+    },
+    "['Comics and Cartoons']": {
+      "num": 37,
+      "correct": 20,
+      "accuracy": 0.5405405405405406
+    },
+    "['Microscopic Images']": {
+      "num": 34,
+      "correct": 16,
+      "accuracy": 0.47058823529411764
+    },
+    "['Geometric Shapes']": {
+      "num": 32,
+      "correct": 20,
+      "accuracy": 0.625
+    },
+    "['Medical Images']": {
+      "num": 30,
+      "correct": 13,
+      "accuracy": 0.43333333333333335
+    },
+    "['Pathological Images']": {
+      "num": 29,
+      "correct": 5,
+      "accuracy": 0.1724137931034483
+    },
+    "['Maps']": {
+      "num": 28,
+      "correct": 13,
+      "accuracy": 0.4642857142857143
+    },
+    "['Body Scans: MRI, CT scans, and X-rays']": {
+      "num": 27,
+      "correct": 10,
+      "accuracy": 0.37037037037037035
+    },
+    "['Trees and Graphs']": {
+      "num": 20,
+      "correct": 10,
+      "accuracy": 0.5
+    },
+    "['Technical Blueprints']": {
+      "num": 15,
+      "correct": 6,
+      "accuracy": 0.4
+    },
+    "['Poster']": {
+      "num": 15,
+      "correct": 8,
+      "accuracy": 0.5333333333333333
+    },
+    "['Sketches and Drafts']": {
+      "num": 14,
+      "correct": 7,
+      "accuracy": 0.5
+    },
+    "['Portraits']": {
+      "num": 13,
+      "correct": 8,
+      "accuracy": 0.6153846153846154
+    },
+    "['Sculpture']": {
+      "num": 12,
+      "correct": 4,
+      "accuracy": 0.3333333333333333
+    },
+    "['Microscopic Images', 'Pathological Images']": {
+      "num": 9,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Other']": {
+      "num": 8,
+      "correct": 4,
+      "accuracy": 0.5
+    },
+    "['Screenshots']": {
+      "num": 8,
+      "correct": 6,
+      "accuracy": 0.75
+    },
+    "['Mathematical Notations']": {
+      "num": 8,
+      "correct": 6,
+      "accuracy": 0.75
+    },
+    "['Icons and Symbols']": {
+      "num": 8,
+      "correct": 4,
+      "accuracy": 0.5
+    },
+    "['Diagrams', 'Technical Blueprints']": {
+      "num": 6,
+      "correct": 3,
+      "accuracy": 0.5
+    },
+    "['Body Scans: MRI, CT scans, and X-rays', 'Medical Images']": {
+      "num": 6,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Pathological Images', 'Medical Images']": {
+      "num": 6,
+      "correct": 2,
+      "accuracy": 0.3333333333333333
+    },
+    "['Photographs', 'Sculpture']": {
+      "num": 5,
+      "correct": 4,
+      "accuracy": 0.8
+    },
+    "['Historical Timelines']": {
+      "num": 4,
+      "correct": 3,
+      "accuracy": 0.75
+    },
+    "['Microscopic Images', 'Medical Images']": {
+      "num": 4,
+      "correct": 1,
+      "accuracy": 0.25
+    },
+    "['Diagrams', 'Trees and Graphs']": {
+      "num": 4,
+      "correct": 1,
+      "accuracy": 0.25
+    },
+    "['Body Scans: MRI, CT scans, and X-rays', 'Pathological Images']": {
+      "num": 4,
+      "correct": 1,
+      "accuracy": 0.25
+    },
+    "['Diagrams', 'Mathematical Notations']": {
+      "num": 4,
+      "correct": 3,
+      "accuracy": 0.75
+    },
+    "['Diagrams', 'Sketches and Drafts']": {
+      "num": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "['DNA Sequences']": {
+      "num": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Photographs', 'Portraits']": {
+      "num": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "['Plots and Charts', 'Diagrams']": {
+      "num": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "['Maps', 'Photographs']": {
+      "num": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "['Paintings', 'Portraits']": {
+      "num": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "['Photographs', 'Technical Blueprints']": {
+      "num": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "['Photographs', 'Medical Images']": {
+      "num": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "['Plots and Charts', 'Tables']": {
+      "num": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "['Diagrams', 'Photographs']": {
+      "num": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "['Maps', 'Landscapes']": {
+      "num": 2,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Diagrams', 'Geometric Shapes']": {
+      "num": 2,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Sketches and Drafts', 'Paintings']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Diagrams', 'Pathological Images']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Diagrams', 'Medical Images']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Body Scans: MRI, CT scans, and X-rays', 'Sketches and Drafts']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Diagrams', 'Body Scans: MRI, CT scans, and X-rays', 'Medical Images']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Sketches and Drafts', 'Medical Images']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Diagrams', 'Tables']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Tables', 'Chemical Structures']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Body Scans: MRI, CT scans, and X-rays', 'Pathological Images', 'Medical Images']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Microscopic Images', 'Body Scans: MRI, CT scans, and X-rays', 'Pathological Images']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Geometric Shapes', 'Mathematical Notations']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Photographs', 'Landscapes']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Photographs', 'Diagrams']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Plots and Charts', 'Maps']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Advertisements', 'Comics and Cartoons', 'Poster']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Landscapes']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Comics and Cartoons', 'Poster']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Photographs', 'Icons and Symbols', 'Logos and Branding']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Diagrams', 'Icons and Symbols']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Paintings', 'Comics and Cartoons']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Paintings', 'Screenshots']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Diagrams', 'Geometric Shapes', 'Technical Blueprints']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "[]": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Mathematical Notations', 'Chemical Structures']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Plots and Charts', 'Portraits']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Plots and Charts', 'Photographs']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Diagrams', 'Historical Timelines']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Logos and Branding']": {
+      "num": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "['Poster', 'Other']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "['Diagrams', 'Comics and Cartoons']": {
+      "num": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "finish_reason": {
+    "stop": 1633,
+    "length": 96,
+    "error": 1
+  },
+  "completion_tokens": {
+    "n": 1729,
+    "mean": 4008.1700404858298,
+    "median": 741,
+    "p90": 11662,
+    "p99": 32527,
+    "max": 32650,
+    "min": 25
+  },
+  "completion_tokens_correct": {
+    "n": 925,
+    "mean": 2390.305945945946,
+    "median": 589,
+    "p90": 5694,
+    "p99": 32317,
+    "max": 32615,
+    "min": 25
+  },
+  "completion_tokens_wrong": {
+    "n": 804,
+    "mean": 5869.518656716418,
+    "median": 1041.0,
+    "p90": 27112,
+    "p99": 32543,
+    "max": 32650,
+    "min": 116
+  },
+  "prompt_tokens": {
+    "n": 1729,
+    "mean": 672.3823019086177,
+    "median": 414,
+    "p90": 1296,
+    "p99": 4900,
+    "max": 6472,
+    "min": 117
+  },
+  "visual_tokens_per_sample": {
+    "n": 1729,
+    "mean": 505.5176402544824,
+    "median": 216,
+    "p90": 1152,
+    "p99": 4800,
+    "max": 6400,
+    "min": 64
+  },
+  "prediction_none": 2,
+  "prediction_none_ids": [
+    "test_Geography_252",
+    "validation_Literature_10"
+  ],
+  "length_stops": 96,
+  "length_stops_wrong": 81,
+  "errors": 1,
+  "mc_prediction_distribution": {
+    "A": 269,
+    "B": 223,
+    "C": 242,
+    "D": 199,
+    "E": 154,
+    "F": 131,
+    "G": 133,
+    "H": 137,
+    "I": 127,
+    "J": 113,
+    "null": 2
+  },
+  "mc_gold_distribution": {
+    "A": 204,
+    "B": 210,
+    "C": 199,
+    "D": 201,
+    "E": 182,
+    "F": 161,
+    "G": 144,
+    "H": 166,
+    "I": 133,
+    "J": 130
+  },
+  "longest_outputs": [
+    {
+      "id": "test_Music_327",
+      "subject": "Music",
+      "tokens": 32650,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "test_Music_333",
+      "subject": "Music",
+      "tokens": 32615,
+      "finish": "length",
+      "correct": true
+    },
+    {
+      "id": "test_Computer_Science_39",
+      "subject": "Computer_Science",
+      "tokens": 32609,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "test_Clinical_Medicine_302",
+      "subject": "Clinical_Medicine",
+      "tokens": 32594,
+      "finish": "length",
+      "correct": true
+    },
+    {
+      "id": "test_Computer_Science_141",
+      "subject": "Computer_Science",
+      "tokens": 32590,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "test_Clinical_Medicine_235",
+      "subject": "Clinical_Medicine",
+      "tokens": 32583,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "validation_Literature_10",
+      "subject": "Literature",
+      "tokens": 32570,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "test_Biology_138",
+      "subject": "Biology",
+      "tokens": 32563,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "validation_Chemistry_17",
+      "subject": "Chemistry",
+      "tokens": 32562,
+      "finish": "length",
+      "correct": false
+    },
+    {
+      "id": "test_Energy_and_Power_220",
+      "subject": "Energy_and_Power",
+      "tokens": 32558,
+      "finish": "length",
+      "correct": true
+    }
+  ],
+  "timing": {
+    "elapsed_seconds": 32502.266552791,
+    "inference_seconds": 32434.978487251326,
+    "model_load_seconds": 66.9167916867882,
+    "subject_seconds_sum": 32404.308522449806
+  },
+  "peak_vram_gb": 22.642578125,
+  "sampling": {
+    "greedy": false,
+    "seed": 3407,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 1.5,
+    "max_new_tokens": 32768,
+    "stop_token_ids": [
+      151645,
+      151643
+    ],
+    "logprobs": 5,
+    "matches_official_instruct_recipe": true,
+    "is_baseline_setting": false,
+    "official_recipe_source": "https://github.com/QwenLM/Qwen3-VL#evaluation-reproduction (Generation Hyperparameters -> Instruct models)"
+  },
+  "image_pixels": {
+    "min_pixels": 65536,
+    "max_pixels": 16777216,
+    "min_pixels_source": "processor.image_processor.size['shortest_edge']",
+    "max_pixels_source": "processor.image_processor.size['longest_edge']"
+  },
+  "environment": {
+    "hostname": "adsl-ubuntu",
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_executable": "/data/jinagg/venv-mmdl/bin/python3",
+    "cwd": "/home/jinagg/MMDL",
+    "argv": [
+      "code/run_mmmu.py",
+      "--model_path",
+      "/data/jinagg/ckpt/offc1bs1_ft_merged",
+      "--data_root",
+      "/data/jinagg/hf_cache",
+      "--run_dir",
+      "/home/jinagg/MMDL/runs/pro_standard10_offc1bs1",
+      "--batch_mode",
+      "subject",
+      "--logprobs",
+      "5",
+      "--seed",
+      "3407",
+      "--temperature",
+      "0.7",
+      "--top_p",
+      "0.8",
+      "--top_k",
+      "20",
+      "--repetition_penalty",
+      "1.0",
+      "--presence_penalty",
+      "1.5",
+      "--max_new_tokens",
+      "32768",
+      "--min_pixels",
+      "auto",
+      "--max_pixels",
+      "auto",
+      "--max_model_len",
+      "32768",
+      "--gpu_memory_utilization",
+      "0.90",
+      "--benchmark",
+      "pro_standard10"
+    ],
+    "git_commit": "e867554b7e9fed536cd10af0289419ef049234e5",
+    "git_branch": "jina",
+    "git_dirty": true,
+    "packages": {
+      "vllm": "0.19.1",
+      "torch": "2.10.0+cu128",
+      "transformers": "5.18.0",
+      "qwen-vl-utils": "0.0.14",
+      "datasets": "5.0.1",
+      "flashinfer-python": "0.6.6",
+      "huggingface-hub": "1.33.0",
+      "tokenizers": "0.23.2",
+      "pillow": "12.3.0"
+    },
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "cuda_visible_devices": null,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "driver": "570.211.01",
+        "memory_total_mib": 24576
+      }
+    ],
+    "env_vars": {
+      "HF_HOME": "/data/jinagg/hf_cache",
+      "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+    },
+    "torch_devices": [
+      "NVIDIA GeForce RTX 3090"
+    ]
+  },
+  "started_at": "2026-11-24T16:02:07+09:00",
+  "finished_at": "2026-11-25T01:03:50+09:00"
+}

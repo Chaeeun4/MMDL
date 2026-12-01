@@ -1,0 +1,509 @@
+{
+  "num_results": 10500,
+  "num_subjects": 30,
+  "subjects": {
+    "Accounting": {
+      "num": 380,
+      "correct": 321,
+      "accuracy": 0.8447368421052631
+    },
+    "Agriculture": {
+      "num": 287,
+      "correct": 138,
+      "accuracy": 0.4808362369337979
+    },
+    "Architecture_and_Engineering": {
+      "num": 551,
+      "correct": 306,
+      "accuracy": 0.5553539019963702
+    },
+    "Art": {
+      "num": 231,
+      "correct": 165,
+      "accuracy": 0.7142857142857143
+    },
+    "Art_Theory": {
+      "num": 429,
+      "correct": 296,
+      "accuracy": 0.6899766899766899
+    },
+    "Basic_Medical_Science": {
+      "num": 326,
+      "correct": 209,
+      "accuracy": 0.6411042944785276
+    },
+    "Biology": {
+      "num": 345,
+      "correct": 208,
+      "accuracy": 0.6028985507246377
+    },
+    "Chemistry": {
+      "num": 603,
+      "correct": 347,
+      "accuracy": 0.5754560530679934
+    },
+    "Clinical_Medicine": {
+      "num": 325,
+      "correct": 176,
+      "accuracy": 0.5415384615384615
+    },
+    "Computer_Science": {
+      "num": 371,
+      "correct": 245,
+      "accuracy": 0.660377358490566
+    },
+    "Design": {
+      "num": 169,
+      "correct": 134,
+      "accuracy": 0.7928994082840237
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "num": 162,
+      "correct": 67,
+      "accuracy": 0.41358024691358025
+    },
+    "Economics": {
+      "num": 267,
+      "correct": 213,
+      "accuracy": 0.797752808988764
+    },
+    "Electronics": {
+      "num": 256,
+      "correct": 120,
+      "accuracy": 0.46875
+    },
+    "Energy_and_Power": {
+      "num": 432,
+      "correct": 264,
+      "accuracy": 0.6111111111111112
+    },
+    "Finance": {
+      "num": 355,
+      "correct": 260,
+      "accuracy": 0.7323943661971831
+    },
+    "Geography": {
+      "num": 565,
+      "correct": 291,
+      "accuracy": 0.5150442477876106
+    },
+    "History": {
+      "num": 278,
+      "correct": 208,
+      "accuracy": 0.7482014388489209
+    },
+    "Literature": {
+      "num": 112,
+      "correct": 96,
+      "accuracy": 0.8571428571428571
+    },
+    "Manage": {
+      "num": 245,
+      "correct": 148,
+      "accuracy": 0.6040816326530613
+    },
+    "Marketing": {
+      "num": 181,
+      "correct": 156,
+      "accuracy": 0.861878453038674
+    },
+    "Materials": {
+      "num": 458,
+      "correct": 251,
+      "accuracy": 0.5480349344978166
+    },
+    "Math": {
+      "num": 505,
+      "correct": 347,
+      "accuracy": 0.6871287128712872
+    },
+    "Mechanical_Engineering": {
+      "num": 429,
+      "correct": 227,
+      "accuracy": 0.5291375291375291
+    },
+    "Music": {
+      "num": 334,
+      "correct": 123,
+      "accuracy": 0.36826347305389223
+    },
+    "Pharmacy": {
+      "num": 430,
+      "correct": 315,
+      "accuracy": 0.7325581395348837
+    },
+    "Physics": {
+      "num": 408,
+      "correct": 315,
+      "accuracy": 0.7720588235294118
+    },
+    "Psychology": {
+      "num": 305,
+      "correct": 217,
+      "accuracy": 0.7114754098360656
+    },
+    "Public_Health": {
+      "num": 509,
+      "correct": 362,
+      "accuracy": 0.7111984282907662
+    },
+    "Sociology": {
+      "num": 252,
+      "correct": 175,
+      "accuracy": 0.6944444444444444
+    }
+  },
+  "overall_accuracy": 0.6487900189919968,
+  "overall_percent": 64.87900189919968,
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_path": "/home/jinagg/mmdl_work/ckpt/offc1b_ft_merged",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dataset": "MMMU/MMMU",
+  "dataset_config": "<30 subject configs>",
+  "dataset_revision": "98e6ac0cb9b7b2cd2c991b85a50762edc4aedc68",
+  "split": "test",
+  "sampling": {
+    "greedy": false,
+    "seed": 3407,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 1.5,
+    "max_new_tokens": 32768,
+    "stop_token_ids": [
+      151645,
+      151643
+    ],
+    "logprobs": 5,
+    "matches_official_instruct_recipe": true,
+    "is_baseline_setting": false,
+    "official_recipe_source": "https://github.com/QwenLM/Qwen3-VL#evaluation-reproduction (Generation Hyperparameters -> Instruct models)"
+  },
+  "prompt_variant": "official",
+  "benchmark": "mmmu_test",
+  "question_types": null,
+  "img_types": null,
+  "no_images": false,
+  "peak_vram_gb": 21.1875,
+  "image_pixels": {
+    "min_pixels": 65536,
+    "max_pixels": 16777216,
+    "min_pixels_source": "processor.image_processor.size['shortest_edge']",
+    "max_pixels_source": "processor.image_processor.size['longest_edge']"
+  },
+  "elapsed_seconds": 169.69355516694486,
+  "inference_seconds": 0.8176661860197783,
+  "model_load_seconds": 168.71568741090596,
+  "subject_timing": {
+    "Accounting": {
+      "seconds": 5079.414598912001,
+      "num": 380,
+      "resumed": true
+    },
+    "Agriculture": {
+      "seconds": 265.23068534210324,
+      "num": 287,
+      "resumed": true
+    },
+    "Architecture_and_Engineering": {
+      "seconds": 30704.894201131538,
+      "num": 551,
+      "resumed": true
+    },
+    "Art": {
+      "seconds": 1542.7789799999446,
+      "num": 231,
+      "resumed": true
+    },
+    "Art_Theory": {
+      "seconds": 805.2737521193922,
+      "num": 429,
+      "resumed": true
+    },
+    "Basic_Medical_Science": {
+      "seconds": 937.0115056056529,
+      "num": 326,
+      "resumed": true
+    },
+    "Biology": {
+      "seconds": 1772.8454213775694,
+      "num": 345,
+      "resumed": true
+    },
+    "Chemistry": {
+      "seconds": 5800.461111187935,
+      "num": 603,
+      "resumed": true
+    },
+    "Clinical_Medicine": {
+      "seconds": 1574.2490165121853,
+      "num": 325,
+      "resumed": true
+    },
+    "Computer_Science": {
+      "seconds": 2925.0780162792653,
+      "num": 371,
+      "resumed": true
+    },
+    "Design": {
+      "seconds": 69.94877693429589,
+      "num": 169,
+      "resumed": true
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "seconds": 1297.8412480428815,
+      "num": 162,
+      "resumed": true
+    },
+    "Economics": {
+      "seconds": 1037.409384591505,
+      "num": 267,
+      "resumed": true
+    },
+    "Electronics": {
+      "seconds": 10203.939828284085,
+      "num": 256,
+      "resumed": true
+    },
+    "Energy_and_Power": {
+      "seconds": 15839.480548212305,
+      "num": 432,
+      "resumed": true
+    },
+    "Finance": {
+      "seconds": 4066.5414590723813,
+      "num": 355,
+      "resumed": true
+    },
+    "Geography": {
+      "seconds": 19267.689328096807,
+      "num": 565,
+      "resumed": true
+    },
+    "History": {
+      "seconds": 473.18471560254693,
+      "num": 278,
+      "resumed": true
+    },
+    "Literature": {
+      "seconds": 26.98805752210319,
+      "num": 112,
+      "resumed": true
+    },
+    "Manage": {
+      "seconds": 521.4979585111141,
+      "num": 245,
+      "resumed": true
+    },
+    "Marketing": {
+      "seconds": 1507.6847891006619,
+      "num": 181,
+      "resumed": true
+    },
+    "Materials": {
+      "seconds": 17924.824962532148,
+      "num": 458,
+      "resumed": true
+    },
+    "Math": {
+      "seconds": 6412.697196107358,
+      "num": 505,
+      "resumed": true
+    },
+    "Mechanical_Engineering": {
+      "seconds": 14934.039507076144,
+      "num": 429,
+      "resumed": true
+    },
+    "Music": {
+      "seconds": 15701.4006552957,
+      "num": 334,
+      "resumed": true
+    },
+    "Pharmacy": {
+      "seconds": 3179.926143331453,
+      "num": 430,
+      "resumed": true
+    },
+    "Physics": {
+      "seconds": 1447.3757253009826,
+      "num": 408,
+      "resumed": true
+    },
+    "Psychology": {
+      "seconds": 566.8085880167782,
+      "num": 305,
+      "resumed": true
+    },
+    "Public_Health": {
+      "seconds": 4920.43356154114,
+      "num": 509,
+      "resumed": true
+    },
+    "Sociology": {
+      "seconds": 471.4812977388501,
+      "num": 252,
+      "resumed": true
+    }
+  },
+  "generation": {
+    "finish_reason": {
+      "stop": 9859,
+      "length": 640,
+      "error": 1
+    },
+    "prediction_none": 49,
+    "errors": 1,
+    "completion_tokens": {
+      "mean": 4162.986665396705,
+      "median": 683,
+      "p90": 12476,
+      "p99": 32583,
+      "max": 32661,
+      "sum": 43707197
+    },
+    "prompt_tokens_mean": 543.4128964663302
+  },
+  "by_question_type": {
+    "multiple-choice": {
+      "num": 9873,
+      "correct": 6439,
+      "accuracy": 0.6521827205509977
+    },
+    "open": {
+      "num": 627,
+      "correct": 261,
+      "accuracy": 0.41626794258373206
+    }
+  },
+  "by_difficulty": {
+    "Easy": {
+      "num": 2947,
+      "correct": 2198,
+      "accuracy": 0.7458432304038005
+    },
+    "Hard": {
+      "num": 2637,
+      "correct": 1385,
+      "accuracy": 0.5252180508153205
+    },
+    "Medium": {
+      "num": 4916,
+      "correct": 3117,
+      "accuracy": 0.6340520748576078
+    }
+  },
+  "environment": {
+    "hostname": "ubuntu",
+    "platform": "Linux-5.15.0-181-generic-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "python_executable": "/home/jinagg/venv-mmdl/bin/python",
+    "cwd": "/home/jinagg/MMDL",
+    "argv": [
+      "code/run_mmmu.py",
+      "--model_path",
+      "/home/jinagg/mmdl_work/ckpt/offc1b_ft_merged",
+      "--data_root",
+      "/home/jinagg/koaltq/hf_cache",
+      "--run_dir",
+      "/home/jinagg/MMDL/runs/test_offc1b",
+      "--batch_mode",
+      "subject",
+      "--logprobs",
+      "5",
+      "--seed",
+      "3407",
+      "--temperature",
+      "0.7",
+      "--top_p",
+      "0.8",
+      "--top_k",
+      "20",
+      "--repetition_penalty",
+      "1.0",
+      "--presence_penalty",
+      "1.5",
+      "--max_new_tokens",
+      "32768",
+      "--min_pixels",
+      "auto",
+      "--max_pixels",
+      "auto",
+      "--max_model_len",
+      "32768",
+      "--gpu_memory_utilization",
+      "0.90",
+      "--resume",
+      "--benchmark",
+      "mmmu_test",
+      "--prompt_variant",
+      "official"
+    ],
+    "git_commit": "d86a5293abc0ab875c51724a47fe2832dabc82b1",
+    "git_branch": "jina",
+    "git_dirty": true,
+    "packages": {
+      "vllm": "0.19.1",
+      "torch": "2.10.0",
+      "transformers": "5.18.0",
+      "qwen-vl-utils": "0.0.14",
+      "datasets": "5.0.1",
+      "flashinfer-python": "0.6.6",
+      "huggingface-hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "pillow": "12.3.0"
+    },
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "cuda_visible_devices": "0",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      },
+      {
+        "index": 4,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      },
+      {
+        "index": 5,
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver": "560.35.03",
+        "memory_total_mib": 24564
+      }
+    ],
+    "env_vars": {
+      "HF_HOME": "/home/jinagg/koaltq/hf_cache",
+      "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+    },
+    "torch_devices": [
+      "NVIDIA GeForce RTX 4090"
+    ]
+  },
+  "started_at": "2026-11-26T02:31:25+09:00",
+  "finished_at": "2026-11-26T02:34:15+09:00",
+  "status": "completed"
+}
