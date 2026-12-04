@@ -40,6 +40,8 @@ MMMU와 MMMU-Pro는 평가에만 쓰고, 어떤 분할도 학습에 넣지 않�
 
 선별 규칙, 학습·평가 설정, 비교 실험은 [docs/final_model.md](docs/final_model.md)에 있습니다.
 
+최종 모델에 이르기까지의 실험 9개(도메인 QA, 외부 풀이, 합성 그림, 자가 학습 2라운드 등)는 [docs/experiments.md](docs/experiments.md)에 정리했습니다.
+
 ## 재현
 
 ```bash
@@ -58,7 +60,8 @@ bash scripts/reproduce.sh         # ViRL39K 받기 → 겹침 검사 → 풀이 
 ├── README.md                  이 문서
 ├── docs/
 │   ├── baseline.md            베이스라인 평가: 설정, 프롬프트, 과목별 결과
-│   └── final_model.md         최종 모델: 선별 규칙, 학습·평가 설정, 재현 범위, 비교 실험
+│   ├── final_model.md         최종 모델: 선별 규칙, 학습·평가 설정, 재현 범위, 비교 실험
+│   └── experiments.md         실험 전체: 가설, 데이터, 결과 (도메인 QA, 외부 풀이, 합성 그림, 2라운드 등)
 ├── requirements.txt           실행 환경 (requirements-freeze.txt는 전체 버전 목록)
 ├── scripts/
 │   ├── reproduce.sh               데이터 받기부터 평가까지 한 번에 실행

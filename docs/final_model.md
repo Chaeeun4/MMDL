@@ -23,7 +23,7 @@ MMMU와 MMMU-Pro는 평가와 중복 검사에만 쓰고, 어떤 분할도 학�
 - 모델 선택에는 MMMU val만 썼습니다. MMMU test와, MMMU-Pro 중 test에서 온 1,153문항은 선택에 쓰지 않은 문항입니다 (MMMU-Pro의 나머지 577문항은 MMMU val에서 왔습니다).
 - MMMU val은 900문항이라 학습 seed에 따라 569~595로 달라집니다. MMMU-Pro에서는 두 seed가 거의 같습니다.
 - MMMU test의 향상 468문제 중 372문제는 Base가 풀이 없이 답만 내던 문항(답변 10토큰 이하, 5,061문항), 74문제는 Base가 답변을 끝내지 못하던 문항(782문항)에서 나왔습니다. Base가 이미 풀이를 쓰던 4,657문항은 +22문제로 차이가 없습니다 (p = 0.47).
-- 같은 풀이를 다른 지시문("그림을 먼저 설명하고 풀어라")으로 학습한 모델은 공식 프롬프트에서 562/900이고 473문항을 여전히 즉답합니다 (`experiments/mmmu_val_compare_describe_instruction`).
+- 같은 풀이를 다른 지시문("그림을 먼저 설명하고 풀어라")으로 학습한 모델은 공식 프롬프트에서 562/900이고 473문항을 여전히 즉답합니다 (`experiments/mmmu_val_describe_format`).
 
 원자료는 `experiments/` 아래에 있습니다. 실행마다 `metrics.json`(점수), `manifest.json`(모델·데이터 revision과 설정), `predictions.jsonl.gz`(문항별 답변)가 들어 있습니다.
 
@@ -163,7 +163,7 @@ MODEL_PATH=~/mmdl_work/ckpt/final_released_merged bash scripts/run_eval.sh --fg 
 
 ## 비교 실험
 
-최종 모델을 정하기 전에 같은 평가로 비교한 실험입니다. 코드와 결과는 [`jina` 브랜치](https://github.com/Chaeeun4/MMDL/tree/jina)에 있습니다.
+최종 모델을 정하기 전에 같은 평가로 비교한 실험입니다. 실험별 설명, 데이터, 결과는 [experiments.md](experiments.md)에 있습니다.
 
 | 실험 | 최종 모델과 다른 점 | MMMU val |
 |---|---|---|
