@@ -7,14 +7,14 @@
 
 | 평가 | 문항 수 | 정답 수 | 정확도 | 과목 평균 | 풀이 없이 답만 낸 문항 | 끝내지 못한 답변 | 원자료 |
 |---|---|---|---|---|---|---|---|
-| MMMU val | 900 | 550 | 61.1% | 61.1% | 499 (55%) | 40 | `experiments/baseline_modelcard_v1` |
-| MMMU test | 10,500 | 6,232 | 59.4% | 60.4% | 5,061 (48%) | 782 | `experiments/test_base` |
-| MMMU-Pro standard 10지선다 | 1,730 | 859 | 49.7% | 49.8% | 829 (48%) | 148 | `experiments/pro_standard10_base` |
-| MMMU-Pro vision | 1,730 | 646 | 37.3% | 37.6% | 1,276 (74%) | 65 | `experiments/pro_vision_base` |
+| MMMU val | 900 | 550 | 61.1% | 61.1% | 499 (55%) | 40 | `experiments/mmmu_val_base` |
+| MMMU test | 10,500 | 6,232 | 59.4% | 60.4% | 5,061 (48%) | 782 | `experiments/mmmu_test_base` |
+| MMMU-Pro standard 10지선다 | 1,730 | 859 | 49.7% | 49.8% | 829 (48%) | 148 | `experiments/mmmu_pro_standard_base` |
+| MMMU-Pro vision | 1,730 | 646 | 37.3% | 37.6% | 1,276 (74%) | 65 | `experiments/mmmu_pro_vision_base` |
 
 - 정확도는 전체 문항 기준이고, 과목 평균은 과목별 정확도의 평균입니다. `metrics.json`의 `overall_percent`는 과목 평균입니다.
 - "풀이 없이 답만 낸 문항"은 답변이 10토큰 이하인 문항입니다. "끝내지 못한 답변"은 생성 한도 32,768토큰에 닿아 끊긴 답변입니다.
-- 평가 seed만 1234로 바꾼 MMMU val 결과는 541/900 (60.1%)입니다 (`experiments/p1_noise_seed1234`). 같은 모델도 seed에 따라 9문제쯤 달라집니다.
+- 평가 seed만 1234로 바꾼 MMMU val 결과는 541/900 (60.1%)입니다 (`experiments/mmmu_val_base_evalseed1234`). 같은 모델도 seed에 따라 9문제쯤 달라집니다.
 
 ## 설정
 
@@ -93,15 +93,15 @@ Answer with the option's letter from the given choices directly.<|im_end|>
 | Music | 10/30 | 33.3% |
 | Chemistry | 9/30 | 30.0% |
 
-과목별 소요 시간과 토큰 수는 `experiments/baseline_modelcard_v1/summary.md`에 있습니다.
+과목별 소요 시간과 토큰 수는 `experiments/mmmu_val_base/summary.md`에 있습니다.
 
 ## 다시 돌리기
 
 ```bash
 pip install -r requirements.txt
-bash scripts/run_baseline_modelcard.sh --fg --run_name baseline                               # MMMU val
-bash scripts/run_baseline_modelcard.sh --fg --run_name pro_standard10_base -- --benchmark pro_standard10
-bash scripts/run_baseline_modelcard.sh --fg --run_name pro_vision_base -- --benchmark pro_vision
+bash scripts/run_eval.sh --fg --run_name baseline                               # MMMU val
+bash scripts/run_eval.sh --fg --run_name mmmu_pro_standard_base -- --benchmark pro_standard10
+bash scripts/run_eval.sh --fg --run_name mmmu_pro_vision_base -- --benchmark pro_vision
 MODELS="base" GPUS="0" bash scripts/run_test_eval_multi.sh                                    # MMMU test
 ```
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Reproduce the final model (self-training round 1, code name "offc1b") from the public ViRL39K release.
+# Reproduce the final model (self-training round 1) from the public ViRL39K release.
 #
 #   ViRL39K (public)  ->  drop questions that overlap MMMU / MMMU-Pro
 #                     ->  the base model answers 6,000 questions with 4 prompts (24,000 solutions = the labels)
-#                     ->  keep correct, cleanly finished solutions          (code/gen_rft.py select)
+#                     ->  keep correct, cleanly finished solutions          (code/gen_solutions.py select)
 #                     ->  replace the instruction with the official MMMU wording (code/build_official_sft.py)
 #                     ->  LoRA fine-tuning -> merge -> MMMU-val 900 with the official prompt
 #
@@ -68,7 +68,7 @@ fi
 
 # ---- 2. data: overlap list -> solutions -> selection -> official-prompt training file ---------------------
 if has data; then
-  ref="experiments/c1_rft/virl39k_contamination.json"
+  ref="experiments/virl39k_overlap/virl39k_contamination.json"
   if [[ ! -f "$POOL/contamination.json" ]]; then
     if [[ "$CHECK_CONTAM" == 1 ]]; then
       log "overlap check against MMMU dev/validation/test and MMMU-Pro (downloads the benchmarks once)"
@@ -90,15 +90,15 @@ PY
     G="$D/regen"; mkdir -p "$G"
     if [[ ! -f "$G/gen.done" ]]; then
       log "generate: 6,000 questions x 4 prompts with the base model (resumable)"
-      python code/gen_rft.py generate --pool "$POOL" --n_questions 6000 --chunk 1024 --out "$G/gen.jsonl"
+      python code/gen_solutions.py generate --pool "$POOL" --n_questions 6000 --chunk 1024 --out "$G/gen.jsonl"
       touch "$G/gen.done"
     fi
   else
     G="$D/released"; mkdir -p "$G"
-    [[ -f "$G/gen.jsonl" ]] || zcat "$ART/c1/gen.jsonl.gz" | swap "$ORIG_POOL" "$POOL" > "$G/gen.jsonl"
+    [[ -f "$G/gen.jsonl" ]] || zcat "$ART/1_generated/gen.jsonl.gz" | swap "$ORIG_POOL" "$POOL" > "$G/gen.jsonl"
   fi
   log "select: correct + cleanly finished, at most one solution per prompt, 'concise' prompt left out"
-  python code/gen_rft.py select --gen "$G/gen.jsonl" --out_dir "$G/select" --pick random --exclude_agents concise > "$G/select.log"
+  python code/gen_solutions.py select --gen "$G/gen.jsonl" --out_dir "$G/select" --pick random --exclude_agents concise > "$G/select.log"
   log "build: same solutions, instruction replaced by the official MMMU wording"
   python code/build_official_sft.py --from_sft "$G/select/sft.jsonl" --out_dir "$G/train" > "$G/build.log"
   python - "$G/train/train.jsonl" <<'PY'
@@ -109,9 +109,9 @@ print(f"training records: {len(rows)}, images missing on disk: {len(missing)}")
 sys.exit(1 if missing else 0)
 PY
   if [[ "$LABELS" == released ]]; then  # the rebuilt files must equal the ones the stored model was trained on
-    same "$G/select/sft.jsonl" "$ART/c1b/sft.jsonl.gz"
-    same "$G/train/train.jsonl" "$ART/offc1b/train.jsonl.gz"
-    same "$G/train/val.jsonl" "$ART/offc1b/val.jsonl.gz"
+    same "$G/select/sft.jsonl" "$ART/2_selected/sft.jsonl.gz"
+    same "$G/train/train.jsonl" "$ART/3_train/train.jsonl.gz"
+    same "$G/train/val.jsonl" "$ART/3_train/val.jsonl.gz"
   fi
 fi
 G="$D/$LABELS"
@@ -119,7 +119,7 @@ G="$D/$LABELS"
 # ---- 3. adapter: LoRA fine-tuning (or the stored adapter) -> merged checkpoint ----------------------------
 if has adapter; then
   if [[ "$ADAPTER" == released ]]; then
-    src="artifacts/checkpoints/offc1b_ft"
+    src="artifacts/checkpoints/final_model"
     if [[ ! -f "$CKPT/adapter/adapter_model.safetensors" ]]; then
       log "restore the stored adapter"
       mkdir -p "$CKPT/adapter"; cp "$src/adapter_config.json" "$CKPT/adapter/"
@@ -146,7 +146,7 @@ if has eval; then
     [[ -f "runs/$1/metrics.json" ]] && { log "eval $1 already done"; return; }
     local resume=(); [[ -d "runs/$1/per_subject" ]] && resume=(--resume)
     log "eval $1"
-    MODEL_PATH="$2" DATA_ROOT="$HF_HOME" PYTHON=python bash scripts/run_baseline_modelcard.sh --fg \
+    MODEL_PATH="$2" DATA_ROOT="$HF_HOME" PYTHON=python bash scripts/run_eval.sh --fg \
         --run_name "$1" "${extra[@]}" "${resume[@]}" -- --prompt_variant official > "$WORK/$1.launcher.log" 2>&1 \
         || log "eval $1 exited non-zero (see runs/$1/run.log)"
     sleep 5; pkill -u "$USER" -f "Engine[C]ore" 2>/dev/null || true; sleep 10

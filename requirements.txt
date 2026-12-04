@@ -1,4 +1,4 @@
-# 최종 모델(offc1b) 학습과 평가에 직접 쓰는 패키지. Python 3.12, CUDA 12.x 드라이버(560 이상에서 확인).
+# 최종 모델 학습과 평가에 직접 쓰는 패키지. Python 3.12, CUDA 12.x 드라이버(560 이상에서 확인).
 # 평가 환경 전체 목록(pip freeze)은 requirements-freeze.txt 에 있습니다.
 vllm==0.19.1
 torch==2.10.0

@@ -3,11 +3,11 @@ LoRA SFT for Qwen3-VL-4B-Instruct on one GPU (RTX 3090 24GB), built on the
 feasibility loop in code/lora_smoke_train.py (same encoding: loss only on the
 response tokens).
 
-Data: jsonl from code/gen_rft.py select (never MMMU / MMMU-Pro):
+Data: jsonl from code/gen_solutions.py select (never MMMU / MMMU-Pro):
     {"id", "images": ["/abs/path.png", ...], "prompt": "... <image 1> ...", "response": "... Answer: B"}
 
-    python code/train_lora.py --train_jsonl /data/$USER/rft/pilot/sft.jsonl --out_dir /data/$USER/ckpt/c1_pilot
-    python code/merge_lora.py --adapter /data/$USER/ckpt/c1_pilot/adapter --out /data/$USER/ckpt/c1_pilot_merged
+    python code/train_lora.py --train_jsonl ~/mmdl_work/pilot/sft.jsonl --out_dir ~/mmdl_work/ckpt/pilot
+    python code/merge_lora.py --adapter ~/mmdl_work/ckpt/pilot/adapter --out /data/$USER/ckpt/c1_pilot_merged
 
 --identity saves an untrained (B=0) adapter: merging it must reproduce the baseline
 exactly, which rules out merge/eval bugs before reading any fine-tuning result.

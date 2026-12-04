@@ -1,8 +1,8 @@
 """
 Compare ablation / fine-tuned runs against the baseline on the SAME questions.
 
-    python code/compare_runs.py --baseline runs/baseline_modelcard_v1 \
-        --noise runs/p1_noise_seed1234 \
+    python code/compare_runs.py --baseline runs/mmmu_val_base \
+        --noise runs/mmmu_val_base_evalseed1234 \
         runs/p3_sym_cot runs/p4_sym_textonly runs/p5_sym_hires runs/abl_cot_open \
         --out runs/proposal_table.md
 

@@ -3,13 +3,13 @@
 # One-command MMMU-val baseline with the *official Qwen3-VL Instruct* recipe
 # and the checkpoint's own (model-card) image-resolution defaults.
 #
-#   bash scripts/run_baseline_modelcard.sh                 # background (nohup)
-#   bash scripts/run_baseline_modelcard.sh --fg            # foreground
-#   bash scripts/run_baseline_modelcard.sh --gpu 1         # pick GPU
-#   bash scripts/run_baseline_modelcard.sh --run_name X    # runs/X
-#   bash scripts/run_baseline_modelcard.sh --resume --run_name X
-#   bash scripts/run_baseline_modelcard.sh --smoke         # 2 subjects x 30 ... quick check
-#   bash scripts/run_baseline_modelcard.sh -- --max_samples 10   # extra args -> run_mmmu.py
+#   bash scripts/run_eval.sh                 # background (nohup)
+#   bash scripts/run_eval.sh --fg            # foreground
+#   bash scripts/run_eval.sh --gpu 1         # pick GPU
+#   bash scripts/run_eval.sh --run_name X    # runs/X
+#   bash scripts/run_eval.sh --resume --run_name X
+#   bash scripts/run_eval.sh --smoke         # 2 subjects x 30 ... quick check
+#   bash scripts/run_eval.sh -- --max_samples 10   # extra args -> run_mmmu.py
 #
 # Env overrides: MODEL_PATH, DATA_ROOT, HF_HOME, PYTHON, GPU_MONITOR_INTERVAL
 #
@@ -52,7 +52,7 @@ export TOKENIZERS_PARALLELISM=false
 [[ -n "$GPU" ]] && export CUDA_VISIBLE_DEVICES="$GPU"
 
 if [[ -z "$RUN_NAME" ]]; then
-  RUN_NAME="baseline_modelcard_$(date +%Y%m%d_%H%M%S)"
+  RUN_NAME="eval_$(date +%Y%m%d_%H%M%S)"
   [[ $SMOKE -eq 1 ]] && RUN_NAME="smoke_$(date +%Y%m%d_%H%M%S)"
 fi
 RUN_DIR="$REPO_DIR/runs/$RUN_NAME"
@@ -146,6 +146,6 @@ if [[ $STATUS -eq 0 ]]; then
   echo "DONE -> $RUN_DIR/summary.md"
 else
   echo "FAILED (exit $STATUS). See $RUN_DIR/run.log ; resume with:"
-  echo "  bash scripts/run_baseline_modelcard.sh --resume --run_name $RUN_NAME"
+  echo "  bash scripts/run_eval.sh --resume --run_name $RUN_NAME"
 fi
 exit $STATUS

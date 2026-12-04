@@ -11,10 +11,10 @@ fine-tuned single model with a single prompt is evaluated, so this is a data
 source for fine-tuning, not an inference-time ensemble.
 
     # 1) generate (GPU, vLLM)
-    python code/gen_rft.py generate --pool /data/$USER/train_data/ViRL39K \
-        --n_questions 2000 --out /data/$USER/rft/pilot/gen.jsonl
+    python code/gen_solutions.py generate --pool /data/$USER/train_data/ViRL39K \
+        --n_questions 2000 --out ~/mmdl_work/pilot/gen.jsonl
     # 2) filter + write SFT jsonl (format of code/lora_smoke_train.py --train_jsonl) and DPO pairs
-    python code/gen_rft.py select --gen /data/$USER/rft/pilot/gen.jsonl --out_dir /data/$USER/rft/pilot
+    python code/gen_solutions.py select --gen ~/mmdl_work/pilot/gen.jsonl --out_dir ~/mmdl_work/pilot
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ AGENTS = {
         "mc": "Reason briefly in a few sentences, then write the final answer on the last line in the form 'Answer: <letter>'.",
         "open": "Reason briefly in a few sentences, then write the final answer on the last line in the form 'Answer: <value>'.",
     },
-    # round 2: a model already fine-tuned to reason under the official MMMU wording (offc1b) answers with
+    # round 2: a model already fine-tuned to reason under the official MMMU wording answers with
     # that wording; diversity then comes from --samples, not from different prompts
     "official": {"mc": MC_DIRECT, "open": OPEN_DIRECT},
 }

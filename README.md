@@ -9,10 +9,10 @@ MMMU와 MMMU-Pro는 평가에만 쓰고, 어떤 분할도 학습에 넣지 않�
 
 | 평가 | 문항 수 | Base | 최종 모델 | 차이 | 새로 맞힘 / 새로 틀림 | p |
 |---|---|---|---|---|---|---|
-| MMMU test | 10,500 | 59.4% | **63.8%** | +4.5%p | 1,405 / 937 | 3.6e-22 |
+| MMMU test | 10,500 | 59.4% | **63.8%** | +4.5%p | 1,405 / 937 | < 0.001 |
 | MMMU val | 900 | 61.1% | **66.1%** | +5.0%p | 119 / 74 | 0.0015 |
-| MMMU-Pro standard 10지선다 | 1,730 | 49.7% | **53.8%** | +4.1%p | 216 / 145 | 0.0002 |
-| MMMU-Pro vision | 1,730 | 37.3% | **50.1%** | +12.7%p | 362 / 142 | 3e-23 |
+| MMMU-Pro standard 10지선다 | 1,730 | 49.7% | **53.8%** | +4.1%p | 216 / 145 | < 0.001 |
+| MMMU-Pro vision | 1,730 | 37.3% | **50.1%** | +12.7%p | 362 / 142 | < 0.001 |
 
 - 두 모델은 같은 프롬프트(MMMU 공식), 같은 생성 설정, 같은 평가 seed로 평가했습니다. 다른 것은 모델 가중치뿐입니다.
 - p는 문항 단위 McNemar 검정입니다. 백분율은 전체 문항 기준입니다.
@@ -62,7 +62,7 @@ bash scripts/reproduce.sh         # ViRL39K 받기 → 겹침 검사 → 풀이 
 ├── requirements.txt           실행 환경 (requirements-freeze.txt는 전체 버전 목록)
 ├── scripts/
 │   ├── reproduce.sh               데이터 받기부터 평가까지 한 번에 실행
-│   ├── run_baseline_modelcard.sh  평가 실행 (MMMU val, MMMU-Pro)
+│   ├── run_eval.sh  평가 실행 (MMMU val, MMMU-Pro)
 │   └── run_test_eval_multi.sh     MMMU test 10,500문항 평가
 ├── code/                      겹침 검사, 풀이 생성·선별, 학습, 병합, 평가, 비교
 ├── artifacts/

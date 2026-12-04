@@ -4,7 +4,7 @@ whose RESPONSE is a worked solution ending in 'Answer: X'. The model is evaluate
 official prompt, so the reasoning habit has to come from the weights, not from the prompt.
 
 Two sources, usable together:
-  --from_sft   existing SFT jsonl (gen_rft.py select output); only the instruction suffix is replaced
+  --from_sft   existing SFT jsonl (gen_solutions.py select output); only the instruction suffix is replaced
   --mfr_dir    MMFineReason-SFT-123K parquet dir (arXiv 2601.21821; solutions written by
                Qwen3-VL-235B-Thinking = external model used for training-data generation only).
                The teacher's final solution (the part after </think>) is kept, the long thinking is dropped.
@@ -12,8 +12,8 @@ Two sources, usable together:
 No MMMU / MMMU-Pro data is used. Every MMFineReason record is checked against MMMU dev/validation/test
 and MMMU-Pro (question text: exact / 8-gram; image: dHash against every MMMU image) and hits are dropped.
 
-    python code/build_official_sft.py --from_sft /data/$USER/rft/c1b/sft.jsonl --out_dir /data/$USER/rft/offc1b
-    python code/build_official_sft.py --mfr_dir /data/$USER/train_data/MMFineReason-123K --out_dir /data/$USER/rft/offmfr
+    python code/build_official_sft.py --from_sft ~/mmdl_work/final/select/sft.jsonl --out_dir ~/mmdl_work/final/train
+    python code/build_official_sft.py --mfr_dir <MMFineReason-123K folder> --out_dir <output folder>
 """
 from __future__ import annotations
 

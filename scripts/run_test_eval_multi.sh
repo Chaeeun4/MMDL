@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # MMMU test (10,500 questions, pinned revision, evaluation only) on several GPUs of one machine.
-# Same recipe as scripts/run_test_eval.sh (official prompt, official sampling, seed 3407); the 30 subjects are
+# Official prompt, official sampling, seed 3407. The 30 subjects are
 # split into 6 groups and every group is evaluated for all models on ONE GPU (base first, then the tuned
 # model), so the two models are always compared on the same hardware.
 #
-# Needs no /data/$USER layout: activate the Python environment first, everything else lives under $WORK.
+# Activate the Python environment first, everything else lives under $WORK.
 #   source ~/venv-mmdl/bin/activate
 #   setsid nohup bash scripts/run_test_eval_multi.sh > ~/mmdl_work/test_eval.log 2>&1 < /dev/null &
 #   bash scripts/run_test_eval_multi.sh --status        # progress per group
 #   DRY_RUN=1 bash scripts/run_test_eval_multi.sh       # print the plan only
-# Env: GPUS="0 1 2 3 4 5"  MODELS="base offc1b"  WORK=~/mmdl_work  HF_HOME=$WORK/hf_cache
+# Env: GPUS="0 1 2 3 4 5"  MODELS="base final"  WORK=~/mmdl_work  HF_HOME=$WORK/hf_cache
 # Rerun the same command to resume: finished subjects are skipped.
 set -euo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GPUS="${GPUS:-0 1 2 3 4 5}"
-MODELS="${MODELS:-base offc1b}"
+MODELS="${MODELS:-base final}"
 WORK="${WORK:-$HOME/mmdl_work}"
 export HF_HOME="${HF_HOME:-$WORK/hf_cache}"
 CKPT="$WORK/ckpt"; OUT="$WORK/test_eval"
@@ -29,7 +29,7 @@ GROUPS_=(
 )
 read -ra GPU_LIST <<< "$GPUS"
 log() { echo "[$(date '+%F %T')] $*"; }
-model_path() { [[ "$1" == base ]] && echo "Qwen/Qwen3-VL-4B-Instruct" || echo "$CKPT/${1}_ft_merged"; }
+model_path() { [[ "$1" == base ]] && echo "Qwen/Qwen3-VL-4B-Instruct" || echo "$CKPT/${1}_merged"; }
 done_all() {  # done_all <run> <subjects,csv>: every subject has a per-subject checkpoint
   local s; IFS=',' read -ra subs <<< "$2"
   for s in "${subs[@]}"; do [[ -f "runs/$1/per_subject/$s.jsonl" ]] || return 1; done
@@ -74,7 +74,7 @@ for m in $MODELS; do
   [[ "$m" == base ]] && continue
   merged="$(model_path "$m")"
   [[ -f "$merged/MERGED_FROM.txt" ]] && continue
-  src="artifacts/checkpoints/${m}_ft"; ad="$CKPT/${m}_ft_adapter"
+  src="artifacts/checkpoints/${m}_model"; ad="$CKPT/${m}_adapter"
   [[ -f "$src/adapter_config.json" ]] || { log "missing $src"; exit 1; }
   log "restore adapter $m and merge"
   rm -rf "$ad" "$merged"; mkdir -p "$ad"
@@ -99,7 +99,7 @@ worker() {  # worker <gpu> <group index>...
       resume=(); [[ -d "runs/$run/per_subject" ]] && resume=(--resume)
       log "gpu $gpu: eval $run"
       MODEL_PATH="$(model_path "$m")" DATA_ROOT="$HF_HOME" PYTHON=python \
-        bash scripts/run_baseline_modelcard.sh --fg --gpu "$gpu" --run_name "$run" "${resume[@]}" \
+        bash scripts/run_eval.sh --fg --gpu "$gpu" --run_name "$run" "${resume[@]}" \
         -- --benchmark mmmu_test --prompt_variant official --subjects "${GROUPS_[$gi]}" \
         > "$OUT/$run.launcher.log" 2>&1 || log "gpu $gpu: $run exited non-zero (see runs/$run/run.log)"
       sleep 20
@@ -131,7 +131,7 @@ if [[ $ok == 1 ]]; then
     [[ -f "runs/test_$m/FULL_DONE" ]] && continue
     log "final scoring test_$m (nothing left to generate)"
     MODEL_PATH="$(model_path "$m")" DATA_ROOT="$HF_HOME" PYTHON=python \
-      bash scripts/run_baseline_modelcard.sh --fg --gpu "${GPU_LIST[0]}" --run_name "test_$m" --resume \
+      bash scripts/run_eval.sh --fg --gpu "${GPU_LIST[0]}" --run_name "test_$m" --resume \
       -- --benchmark mmmu_test --prompt_variant official > "$OUT/test_$m.launcher.log" 2>&1 || log "test_$m exited non-zero"
     grep -q '"num_results": 10500' "runs/test_$m/metrics.json" && touch "runs/test_$m/FULL_DONE"
   done
