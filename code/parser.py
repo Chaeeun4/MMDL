@@ -22,55 +22,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 PUNCTUATION = [",", ".", "!", "?", ";", ":", "'"]
 
-# --- 최종 답 줄 추출 (CoT 프롬프트용) -----------------------------------------
-# "ANSWER: B", "Final answer: (B)", "**Answer: B**", "The final answer is B." 등을 대소문자 무시로 잡는다.
-# 줄의 시작에서만 매칭하고, 응답 안에 여러 개면 마지막 것을 쓴다.
-_FINAL_RE = re.compile(
-    r"(?i)^\W*(?:the\s+)?(?:final\s+)?answer\s*(?:[:：]|\bis\b)\s*(.+)$"
-)
-_LETTER_RE = re.compile(r"(?i:option|choice)?\s*\(?([A-J])\)?(?![A-Za-z])")
-
-
-def extract_final_answer(response: str) -> Optional[str]:
-    """Return the text after the last 'Answer:' line, or None if absent."""
-    for line in reversed((response or "").splitlines()):
-        match = _FINAL_RE.match(line.strip())
-        if match:
-            return match.group(1)
-    return None
-
-
-def _letter_from_final(final: str, all_choices: List[str]) -> Optional[str]:
-    """'(B) $7', 'B.', '**B**', '[B]', 'Option B' -> 'B'. 글자가 없으면 None."""
-    text = final.strip().strip("*`_ \t").lstrip("([{<")
-    m = _LETTER_RE.match(text)
-    if m and m.group(1) in all_choices:
-        return m.group(1)
-    return None
-
-
-def _normalize_choice_text(text: str) -> str:
-    text = re.sub(r"\*\*|__|`", "", text)
-    text = " ".join(text.split())
-    return text.replace(" =", "=").replace("= ", "=")
-
-
-def match_direct_choice(response: str, index2ans: Dict[str, str]) -> Optional[str]:
-    """Match a bare label or a complete, uniquely identifiable option."""
-    answer = _normalize_choice_text(response)
-    label = re.fullmatch(r"\(([A-J])\)|\[([A-J])\]|([A-J])[.)]?", answer)
-    if label:
-        choice = next(group for group in label.groups() if group is not None)
-        return choice if choice in index2ans else None
-
-    matches = []
-    for choice, option in index2ans.items():
-        normalized = _normalize_choice_text(option)
-        if normalized and answer in (normalized, f"({choice}) {normalized}", f"{choice}. {normalized}"):
-            matches.append(choice)
-    return matches[0] if len(matches) == 1 else None
-
-
 
 def get_multi_choice_info(
     options: List[str],
@@ -91,15 +42,13 @@ def parse_multi_choice_response(
     response: str,
     all_choices: List[str],
     index2ans: Dict[str, str],
-    strict: bool = False,
 ) -> Optional[str]:
     """Parse a multiple-choice response using MMMU's rule ordering.
 
     Rule order:
     1. If the response contains the last `Answer:` marker, inspect the text
        after it and look for a unique option label.
-    2. Match a bare label or a complete option before scanning the response
-       for parenthesized labels such as (A).
+    2. Look for parenthesized labels such as (A).
     3. Look for standalone labels such as `A `.
     4. Look for labels followed by a period such as `A.`.
     5. If no label is found and the response is long enough, look for the
@@ -115,19 +64,15 @@ def parse_multi_choice_response(
     if not response:
         return None
 
-    # 1) 명시적 최종 답 줄 (대소문자 무시, 마지막 것 사용)
-    final = extract_final_answer(response)
-    if final is not None:
-        letter = match_direct_choice(final, index2ans) or _letter_from_final(final, all_choices)
-        if letter is not None:
-            return letter
-    if strict:
-        # strict: 최종 답 줄이 없거나 선택지 글자가 아니면 오답 처리 (None)
-        return None
-
-    direct = match_direct_choice(response, index2ans)
-    if direct is not None:
-        return direct
+    # MMMU's official parser first checks the final "Answer:" section.
+    last_answer_pos = response.rfind("Answer:")
+    if last_answer_pos != -1:
+        answer_str = response[last_answer_pos + len("Answer:") :].strip()
+        matching_options = [
+            option for option in all_choices if option in answer_str
+        ]
+        if len(matching_options) == 1:
+            return matching_options[0]
 
     for char in PUNCTUATION:
         response = response.strip(char)
@@ -221,10 +166,9 @@ def normalize_string(value: Any) -> List[Any]:
 def extract_numbers(text: str) -> List[str]:
     """Extract numeric strings using the official MMMU regex family."""
     pattern_commas = r"-?\b\d{1,3}(?:,\d{3})+\b"
-    # Avoid restarting the same number at every digit in a long output.
-    pattern_scientific = r"(?<!\d)-?\d+(?:\.\d+)?[eE][+-]?\d+"
+    pattern_scientific = r"-?\d+(?:\.\d+)?[eE][+-]?\d+"
     pattern_simple = (
-        r"(?<!\d)-?(?:\d+\.\d+|\.\d+|\d+\b)"
+        r"-?(?:\d+\.\d+|\.\d+|\d+\b)"
         r"(?![eE][+-]?\d+)(?![,\d])"
     )
 
@@ -235,19 +179,19 @@ def extract_numbers(text: str) -> List[str]:
     )
 
 
-def parse_open_response(response: str, strict: bool = False) -> List[Any]:
+def parse_open_response(response: str) -> List[Any]:
     """Parse MMMU short-answer/open response deterministically."""
     if not isinstance(response, str):
         return []
 
-    # 최종 답 줄이 있으면 그 부분만 사용 (풀이 속 숫자가 후보로 섞이는 것을 막음)
-    final = extract_final_answer(response)
-    if final is not None:
-        response = final.strip("*`_ ")
-    elif strict:
-        return []  # strict: 최종 답 줄이 없으면 오답 처리
-
     response = response.strip().strip(".").lower()
+
+    # Step-by-step prompts end with "Answer: <value>". Only parse what follows
+    # the last marker. Official-prompt answers never contain it (checked on the
+    # baseline run: 0/53), so baseline scoring is unchanged.
+    marker = response.rfind("answer:")
+    if marker != -1 and response[marker + len("answer:"):].strip():
+        response = response[marker + len("answer:"):].strip().strip(".")
 
     sub_responses = re.split(r"\.\s(?=[A-Z])|\n", response)
     indicators = [
@@ -303,17 +247,12 @@ def parse_answer(
     response: str,
     question_type: str,
     options: List[str],
-    strict: bool = False,
 ) -> Any:
-    """Parse a model response according to MMMU question type.
-
-    strict=False: 기존(lenient) 동작 + 최종 답 줄을 우선 사용
-    strict=True : 최종 답 줄이 없으면 객관식은 None, 주관식은 [] (오답 처리)
-    """
+    """Parse a model response according to MMMU question type."""
     if question_type == "multiple-choice":
         index2ans, all_choices = get_multi_choice_info(options)
         return parse_multi_choice_response(
-            response, all_choices, index2ans, strict=strict
+            response, all_choices, index2ans
         )
 
-    return parse_open_response(response, strict=strict)
+    return parse_open_response(response)

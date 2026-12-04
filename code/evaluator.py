@@ -68,18 +68,19 @@ def is_correct(result: Dict[str, Any]) -> bool:
         return prediction == gold
     if not isinstance(prediction, list):
         return False
-
     gold = result["gold"]
-    if isinstance(gold, str) and gold.lstrip().startswith("["):
+    # MMMU stores some open answers as a stringified list of accepted
+    # answers, e.g. "['$MgS$', 'MgS']". Accept any of them.
+    if isinstance(gold, str) and gold.strip().startswith("["):
         try:
-            alternatives = ast.literal_eval(gold.strip())
+            parsed = ast.literal_eval(gold)
+            if isinstance(parsed, list):
+                return any(
+                    _open_answer_correct(_normalize_gold(str(g)), prediction)
+                    for g in parsed)
         except (ValueError, SyntaxError):
             pass
-        else:
-            if isinstance(alternatives, list):
-                gold = alternatives
-
-    return _open_answer_correct(gold, prediction)
+    return _open_answer_correct(_normalize_gold(gold), prediction)
 
 
 def evaluate(results: Iterable[Dict[str, Any]]) -> Dict[str, Any]:

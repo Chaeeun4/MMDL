@@ -10,9 +10,8 @@ This file intentionally does NOT download/convert MMMU_DEV_VAL.tsv.
 The assignment uses the official Hugging Face MMMU dataset directly.
 """
 
+from __future__ import annotations
 
-import io
-from pathlib import Path
 from typing import Any, Dict, List
 
 from datasets import load_dataset
@@ -21,9 +20,7 @@ from datasets import load_dataset
 DATASET_NAME = "MMMU/MMMU"
 DATASET_REVISION = "98e6ac0cb9b7b2cd2c991b85a50762edc4aedc68"
 SPLIT = "validation"
-PRO_DATASET_NAME = "MMMU/MMMU_Pro"
-PRO_REVISION = "0d7426df4ccb3d8704a992fe6850abee7c262127"
-PRO_SETTINGS = {"standard10": "standard (10 options)", "vision": "vision"}
+TEST_SPLIT = "test"  # evaluation only; never used for training
 
 SUBJECTS: List[str] = [
     "Accounting",
@@ -71,8 +68,9 @@ def _normalize_image(image: Any) -> Any:
 def load_mmmu_validation(
     data_root: str | None = None,
     subjects: List[str] | None = None,
+    split: str = SPLIT,
 ) -> List[Dict[str, Any]]:
-    """Load all requested MMMU validation samples.
+    """Load all requested MMMU samples of one split (validation 900 by default, or test 10,500).
 
     Args:
         data_root:
@@ -96,14 +94,14 @@ def load_mmmu_validation(
 
     for subject in selected_subjects:
         dataset = load_dataset(
-            path=DATASET_NAME,
-            name=subject,
-            split=SPLIT,
+            DATASET_NAME,
+            subject,
+            split=split,
             revision=DATASET_REVISION,
             cache_dir=data_root,
         )
 
-        if len(dataset) != 30:
+        if split == "validation" and len(dataset) != 30:
             raise ValueError(
                 f"{subject}: expected 30 validation examples, got {len(dataset)}"
             )
@@ -132,7 +130,7 @@ def load_mmmu_validation(
             )
 
     expected = len(selected_subjects) * 30
-    if len(samples) != expected:
+    if split == "validation" and len(samples) != expected:
         raise RuntimeError(
             f"Loaded {len(samples)} samples, expected {expected}."
         )
@@ -140,47 +138,69 @@ def load_mmmu_validation(
     return samples
 
 
-def load_mmmu_pro(hub_cache: str, setting: str, subjects=None, limit=None):
-    """Read the pinned Pro test parquet files directly from the existing Hub cache."""
-    from PIL import Image
-    import pyarrow.parquet as pq
+# --------------------------------------------------------------------------
+# MMMU-Pro (evaluation only; never used for training)
+# --------------------------------------------------------------------------
+PRO_DATASET_NAME = "MMMU/MMMU_Pro"
+# Pinned to the snapshot all MMMU-Pro runs so far were evaluated on (HF cache, downloaded 2026-11-21).
+PRO_DATASET_REVISION = "0d7426df4ccb3d8704a992fe6850abee7c262127"
+PRO_SPLIT = "test"
+PRO_CONFIGS = {
+    "pro_standard10": "standard (10 options)",
+    "pro_standard4": "standard (4 options)",
+    "pro_vision": "vision",  # question and options are inside one screenshot
+}
 
-    snapshot = Path(hub_cache) / "datasets--MMMU--MMMU_Pro" / "snapshots" / PRO_REVISION
-    files = sorted((snapshot / PRO_SETTINGS[setting]).glob("test-*.parquet"))
-    expected_files = 4 if setting == "vision" else 2
-    if len(files) != expected_files or not all(path.is_file() for path in files):
-        raise ValueError(f"Missing {setting} parquet shards under {snapshot}")
-    shards = [pq.ParquetFile(path) for path in files]
-    if sum(shard.metadata.num_rows for shard in shards) != 1730:
-        raise ValueError(f"{setting}: expected 1730 MMMU-Pro test rows")
 
-    samples = []
-    for shard in shards:
-        for batch in shard.iter_batches(batch_size=8):
-            for row in batch.to_pylist():
-                if subjects and row["subject"] not in subjects:
-                    continue
-                images = {}
-                for key, cell in row.items():
-                    if (key == "image" or key.startswith("image_")) and cell is not None:
-                        if not isinstance(cell, dict) or not cell.get("bytes"):
-                            raise ValueError(f"{row['id']}: missing image bytes in {key}")
-                        images["image_1" if key == "image" else key] = Image.open(
-                            io.BytesIO(cell["bytes"])
-                        )
-                if not images:
-                    raise ValueError(f"{row['id']}: no images")
-                samples.append({
-                    "id": row["id"], "subject": row["subject"],
-                    "question": row.get("question", ""),
-                    "options": row["options"], "answer": row["answer"],
-                    "question_type": "multiple-choice", "images": images,
-                    "img_type": row.get("img_type", ""),
-                    "topic_difficulty": row.get("topic_difficulty", ""),
-                    "pro_setting": setting,
-                })
-                if limit is not None and len(samples) == limit:
-                    return samples
-    if not samples:
-        raise ValueError(f"{setting}: no test rows match requested subjects")
+def load_mmmu_pro(
+    benchmark: str,
+    data_root: str | None = None,
+    subjects: List[str] | None = None,
+) -> List[Dict[str, Any]]:
+    """Load MMMU-Pro (1,730 test questions, answers public) in the sample format of load_mmmu_validation.
+
+    All questions are multiple-choice. In the vision setting the sample carries the screenshot as
+    image_1 and 'options_in_image': the prompt then shows only the image and the instruction, while
+    the options stay in the sample for the answer parser.
+    """
+    dataset = load_dataset(PRO_DATASET_NAME, PRO_CONFIGS[benchmark], split=PRO_SPLIT,
+                           revision=PRO_DATASET_REVISION, cache_dir=data_root)
+    vision = benchmark == "pro_vision"
+    samples: List[Dict[str, Any]] = []
+    for row in dataset:
+        if subjects and row["subject"] not in subjects:
+            continue
+        if vision:
+            images = {"image_1": row["image"].convert("RGB")}
+        else:
+            images = {f"image_{i}": row[f"image_{i}"] for i in range(1, 8) if row.get(f"image_{i}") is not None}
+        samples.append(
+            {
+                "id": row["id"],
+                "subject": row["subject"],
+                "question": "<image 1>" if vision else row["question"],
+                "options": row["options"],
+                "answer": row["answer"],
+                "question_type": "multiple-choice",
+                "subfield": "",
+                "img_type": row.get("img_type", ""),
+                "topic_difficulty": row.get("topic_difficulty", ""),
+                "explanation": "",
+                "images": images,
+                "options_in_image": vision,
+            }
+        )
+    samples.sort(key=lambda x: SUBJECTS.index(x["subject"]))
     return samples
+
+
+def dataset_info(benchmark: str) -> Dict[str, Any]:
+    """Name, config, revision and split of the dataset a benchmark is evaluated on (for run metadata)."""
+    if benchmark == "mmmu_val":
+        return {"dataset": DATASET_NAME, "dataset_config": "<30 subject configs>",
+                "dataset_revision": DATASET_REVISION, "split": SPLIT}
+    if benchmark == "mmmu_test":  # same repo and pinned revision as validation, split "test" (10,500)
+        return {"dataset": DATASET_NAME, "dataset_config": "<30 subject configs>",
+                "dataset_revision": DATASET_REVISION, "split": TEST_SPLIT}
+    return {"dataset": PRO_DATASET_NAME, "dataset_config": PRO_CONFIGS[benchmark],
+            "dataset_revision": PRO_DATASET_REVISION, "split": PRO_SPLIT}

@@ -1,0 +1,733 @@
+{
+  "num_results": 1730,
+  "num_subjects": 30,
+  "subjects": {
+    "Accounting": {
+      "num": 58,
+      "correct": 43,
+      "accuracy": 0.7413793103448276
+    },
+    "Agriculture": {
+      "num": 60,
+      "correct": 16,
+      "accuracy": 0.26666666666666666
+    },
+    "Architecture_and_Engineering": {
+      "num": 60,
+      "correct": 26,
+      "accuracy": 0.43333333333333335
+    },
+    "Art": {
+      "num": 53,
+      "correct": 31,
+      "accuracy": 0.5849056603773585
+    },
+    "Art_Theory": {
+      "num": 55,
+      "correct": 35,
+      "accuracy": 0.6363636363636364
+    },
+    "Basic_Medical_Science": {
+      "num": 52,
+      "correct": 28,
+      "accuracy": 0.5384615384615384
+    },
+    "Biology": {
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763
+    },
+    "Chemistry": {
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333
+    },
+    "Clinical_Medicine": {
+      "num": 59,
+      "correct": 21,
+      "accuracy": 0.3559322033898305
+    },
+    "Computer_Science": {
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333
+    },
+    "Design": {
+      "num": 60,
+      "correct": 36,
+      "accuracy": 0.6
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "num": 60,
+      "correct": 11,
+      "accuracy": 0.18333333333333332
+    },
+    "Economics": {
+      "num": 59,
+      "correct": 42,
+      "accuracy": 0.711864406779661
+    },
+    "Electronics": {
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65
+    },
+    "Energy_and_Power": {
+      "num": 58,
+      "correct": 25,
+      "accuracy": 0.43103448275862066
+    },
+    "Finance": {
+      "num": 60,
+      "correct": 52,
+      "accuracy": 0.8666666666666667
+    },
+    "Geography": {
+      "num": 52,
+      "correct": 25,
+      "accuracy": 0.4807692307692308
+    },
+    "History": {
+      "num": 56,
+      "correct": 27,
+      "accuracy": 0.48214285714285715
+    },
+    "Literature": {
+      "num": 52,
+      "correct": 34,
+      "accuracy": 0.6538461538461539
+    },
+    "Manage": {
+      "num": 50,
+      "correct": 28,
+      "accuracy": 0.56
+    },
+    "Marketing": {
+      "num": 59,
+      "correct": 48,
+      "accuracy": 0.8135593220338984
+    },
+    "Materials": {
+      "num": 60,
+      "correct": 25,
+      "accuracy": 0.4166666666666667
+    },
+    "Math": {
+      "num": 60,
+      "correct": 38,
+      "accuracy": 0.6333333333333333
+    },
+    "Mechanical_Engineering": {
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763
+    },
+    "Music": {
+      "num": 60,
+      "correct": 17,
+      "accuracy": 0.2833333333333333
+    },
+    "Pharmacy": {
+      "num": 57,
+      "correct": 38,
+      "accuracy": 0.6666666666666666
+    },
+    "Physics": {
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65
+    },
+    "Psychology": {
+      "num": 60,
+      "correct": 24,
+      "accuracy": 0.4
+    },
+    "Public_Health": {
+      "num": 58,
+      "correct": 39,
+      "accuracy": 0.6724137931034483
+    },
+    "Sociology": {
+      "num": 54,
+      "correct": 28,
+      "accuracy": 0.5185185185185185
+    }
+  },
+  "overall_accuracy": 0.5359172932501799,
+  "overall_percent": 53.59172932501799,
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "model_path": "/data/jinagg/ckpt/offc1bs1_ft_merged",
+  "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dataset": "MMMU/MMMU_Pro",
+  "dataset_config": "standard (10 options)",
+  "dataset_revision": "0d7426df4ccb3d8704a992fe6850abee7c262127",
+  "split": "test",
+  "sampling": {
+    "greedy": false,
+    "seed": 3407,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 1.5,
+    "max_new_tokens": 32768,
+    "stop_token_ids": [
+      151645,
+      151643
+    ],
+    "logprobs": 5,
+    "matches_official_instruct_recipe": true,
+    "is_baseline_setting": false,
+    "official_recipe_source": "https://github.com/QwenLM/Qwen3-VL#evaluation-reproduction (Generation Hyperparameters -> Instruct models)"
+  },
+  "prompt_variant": "official",
+  "benchmark": "pro_standard10",
+  "question_types": null,
+  "img_types": null,
+  "no_images": false,
+  "peak_vram_gb": 22.642578125,
+  "image_pixels": {
+    "min_pixels": 65536,
+    "max_pixels": 16777216,
+    "min_pixels_source": "processor.image_processor.size['shortest_edge']",
+    "max_pixels_source": "processor.image_processor.size['longest_edge']"
+  },
+  "elapsed_seconds": 32502.266552791,
+  "inference_seconds": 32434.978487251326,
+  "model_load_seconds": 66.9167916867882,
+  "subject_timing": {
+    "Accounting": {
+      "seconds": 638.9143872689456,
+      "prep_seconds": 0.5193456336855888,
+      "num": 58,
+      "correct": 43,
+      "accuracy": 0.7413793103448276,
+      "completion_tokens_sum": 165478,
+      "completion_tokens_max": 32295,
+      "finish_reason": {
+        "stop": 57,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Agriculture": {
+      "seconds": 93.95573147386312,
+      "prep_seconds": 1.3179484847933054,
+      "num": 60,
+      "correct": 16,
+      "accuracy": 0.26666666666666666,
+      "completion_tokens_sum": 29551,
+      "completion_tokens_max": 1281,
+      "finish_reason": {
+        "stop": 60
+      },
+      "resumed": false
+    },
+    "Architecture_and_Engineering": {
+      "seconds": 5147.314851116389,
+      "prep_seconds": 0.31922336481511593,
+      "num": 60,
+      "correct": 26,
+      "accuracy": 0.43333333333333335,
+      "completion_tokens_sum": 1001003,
+      "completion_tokens_max": 32513,
+      "finish_reason": {
+        "stop": 42,
+        "length": 18
+      },
+      "resumed": false
+    },
+    "Art": {
+      "seconds": 635.7065933793783,
+      "prep_seconds": 0.9147742558270693,
+      "num": 53,
+      "correct": 31,
+      "accuracy": 0.5849056603773585,
+      "completion_tokens_sum": 89123,
+      "completion_tokens_max": 31986,
+      "finish_reason": {
+        "stop": 51,
+        "length": 2
+      },
+      "resumed": false
+    },
+    "Art_Theory": {
+      "seconds": 508.8344521988183,
+      "prep_seconds": 0.9681088235229254,
+      "num": 55,
+      "correct": 35,
+      "accuracy": 0.6363636363636364,
+      "completion_tokens_sum": 57881,
+      "completion_tokens_max": 31086,
+      "finish_reason": {
+        "stop": 54,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Basic_Medical_Science": {
+      "seconds": 72.54753641039133,
+      "prep_seconds": 0.3564303796738386,
+      "num": 52,
+      "correct": 28,
+      "accuracy": 0.5384615384615384,
+      "completion_tokens_sum": 39291,
+      "completion_tokens_max": 4401,
+      "finish_reason": {
+        "stop": 52
+      },
+      "resumed": false
+    },
+    "Biology": {
+      "seconds": 1060.5759245455265,
+      "prep_seconds": 1.1406657788902521,
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763,
+      "completion_tokens_sum": 194281,
+      "completion_tokens_max": 32563,
+      "finish_reason": {
+        "stop": 55,
+        "length": 4
+      },
+      "resumed": false
+    },
+    "Chemistry": {
+      "seconds": 1096.940380051732,
+      "prep_seconds": 0.2572769299149513,
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333,
+      "completion_tokens_sum": 244184,
+      "completion_tokens_max": 32562,
+      "finish_reason": {
+        "stop": 56,
+        "length": 4
+      },
+      "resumed": false
+    },
+    "Clinical_Medicine": {
+      "seconds": 646.6902915555984,
+      "prep_seconds": 0.43445410393178463,
+      "num": 59,
+      "correct": 21,
+      "accuracy": 0.3559322033898305,
+      "completion_tokens_sum": 106464,
+      "completion_tokens_max": 32594,
+      "finish_reason": {
+        "stop": 57,
+        "length": 2
+      },
+      "resumed": false
+    },
+    "Computer_Science": {
+      "seconds": 1146.9993708711118,
+      "prep_seconds": 0.6108174715191126,
+      "num": 60,
+      "correct": 32,
+      "accuracy": 0.5333333333333333,
+      "completion_tokens_sum": 270147,
+      "completion_tokens_max": 32609,
+      "finish_reason": {
+        "length": 4,
+        "stop": 56
+      },
+      "resumed": false
+    },
+    "Design": {
+      "seconds": 515.2047710008919,
+      "prep_seconds": 0.4775581117719412,
+      "num": 60,
+      "correct": 36,
+      "accuracy": 0.6,
+      "completion_tokens_sum": 62579,
+      "completion_tokens_max": 31973,
+      "finish_reason": {
+        "stop": 59,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+      "seconds": 111.60234554298222,
+      "prep_seconds": 1.6128118187189102,
+      "num": 60,
+      "correct": 11,
+      "accuracy": 0.18333333333333332,
+      "completion_tokens_sum": 55975,
+      "completion_tokens_max": 4430,
+      "finish_reason": {
+        "stop": 60
+      },
+      "resumed": false
+    },
+    "Economics": {
+      "seconds": 110.54559795558453,
+      "prep_seconds": 0.5051408298313618,
+      "num": 59,
+      "correct": 42,
+      "accuracy": 0.711864406779661,
+      "completion_tokens_sum": 63416,
+      "completion_tokens_max": 6266,
+      "finish_reason": {
+        "stop": 59
+      },
+      "resumed": false
+    },
+    "Electronics": {
+      "seconds": 3195.233305448666,
+      "prep_seconds": 0.219577107578516,
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65,
+      "completion_tokens_sum": 749521,
+      "completion_tokens_max": 32512,
+      "finish_reason": {
+        "stop": 51,
+        "length": 9
+      },
+      "resumed": false
+    },
+    "Energy_and_Power": {
+      "seconds": 3658.61499539949,
+      "prep_seconds": 0.21336966939270496,
+      "num": 58,
+      "correct": 25,
+      "accuracy": 0.43103448275862066,
+      "completion_tokens_sum": 760676,
+      "completion_tokens_max": 32558,
+      "finish_reason": {
+        "stop": 45,
+        "length": 13
+      },
+      "resumed": false
+    },
+    "Finance": {
+      "seconds": 692.2075969949365,
+      "prep_seconds": 0.2014610320329666,
+      "num": 60,
+      "correct": 52,
+      "accuracy": 0.8666666666666667,
+      "completion_tokens_sum": 217425,
+      "completion_tokens_max": 32171,
+      "finish_reason": {
+        "stop": 59,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Geography": {
+      "seconds": 1063.9567016270012,
+      "prep_seconds": 0.8711934480816126,
+      "num": 52,
+      "correct": 25,
+      "accuracy": 0.4807692307692308,
+      "completion_tokens_sum": 81500,
+      "completion_tokens_max": 10876,
+      "finish_reason": {
+        "stop": 51,
+        "error": 1
+      },
+      "resumed": false
+    },
+    "History": {
+      "seconds": 48.279171507805586,
+      "prep_seconds": 1.190043231472373,
+      "num": 56,
+      "correct": 27,
+      "accuracy": 0.48214285714285715,
+      "completion_tokens_sum": 40027,
+      "completion_tokens_max": 1721,
+      "finish_reason": {
+        "stop": 56
+      },
+      "resumed": false
+    },
+    "Literature": {
+      "seconds": 523.4442855026573,
+      "prep_seconds": 0.6951394975185394,
+      "num": 52,
+      "correct": 34,
+      "accuracy": 0.6538461538461539,
+      "completion_tokens_sum": 56298,
+      "completion_tokens_max": 32570,
+      "finish_reason": {
+        "stop": 51,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Manage": {
+      "seconds": 580.2490358762443,
+      "prep_seconds": 0.5898064989596605,
+      "num": 50,
+      "correct": 28,
+      "accuracy": 0.56,
+      "completion_tokens_sum": 134553,
+      "completion_tokens_max": 32224,
+      "finish_reason": {
+        "stop": 49,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Marketing": {
+      "seconds": 346.68231734260917,
+      "prep_seconds": 0.8042533807456493,
+      "num": 59,
+      "correct": 48,
+      "accuracy": 0.8135593220338984,
+      "completion_tokens_sum": 150070,
+      "completion_tokens_max": 16049,
+      "finish_reason": {
+        "stop": 59
+      },
+      "resumed": false
+    },
+    "Materials": {
+      "seconds": 2772.0002758540213,
+      "prep_seconds": 0.3841064069420099,
+      "num": 60,
+      "correct": 25,
+      "accuracy": 0.4166666666666667,
+      "completion_tokens_sum": 620879,
+      "completion_tokens_max": 32556,
+      "finish_reason": {
+        "stop": 51,
+        "length": 9
+      },
+      "resumed": false
+    },
+    "Math": {
+      "seconds": 712.4946841746569,
+      "prep_seconds": 0.3605167157948017,
+      "num": 60,
+      "correct": 38,
+      "accuracy": 0.6333333333333333,
+      "completion_tokens_sum": 229805,
+      "completion_tokens_max": 32516,
+      "finish_reason": {
+        "stop": 59,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Mechanical_Engineering": {
+      "seconds": 2573.2474367544055,
+      "prep_seconds": 0.35042719542980194,
+      "num": 59,
+      "correct": 23,
+      "accuracy": 0.3898305084745763,
+      "completion_tokens_sum": 534945,
+      "completion_tokens_max": 32492,
+      "finish_reason": {
+        "length": 9,
+        "stop": 50
+      },
+      "resumed": false
+    },
+    "Music": {
+      "seconds": 2130.493260715157,
+      "prep_seconds": 0.9017373565584421,
+      "num": 60,
+      "correct": 17,
+      "accuracy": 0.2833333333333333,
+      "completion_tokens_sum": 386578,
+      "completion_tokens_max": 32650,
+      "finish_reason": {
+        "stop": 51,
+        "length": 9
+      },
+      "resumed": false
+    },
+    "Pharmacy": {
+      "seconds": 662.1642712168396,
+      "prep_seconds": 0.2054887730628252,
+      "num": 57,
+      "correct": 38,
+      "accuracy": 0.6666666666666666,
+      "completion_tokens_sum": 137967,
+      "completion_tokens_max": 32501,
+      "finish_reason": {
+        "stop": 55,
+        "length": 2
+      },
+      "resumed": false
+    },
+    "Physics": {
+      "seconds": 569.9985286071897,
+      "prep_seconds": 0.23135613091289997,
+      "num": 60,
+      "correct": 39,
+      "accuracy": 0.65,
+      "completion_tokens_sum": 139919,
+      "completion_tokens_max": 32317,
+      "finish_reason": {
+        "stop": 59,
+        "length": 1
+      },
+      "resumed": false
+    },
+    "Psychology": {
+      "seconds": 81.23423385620117,
+      "prep_seconds": 0.8681121803820133,
+      "num": 60,
+      "correct": 24,
+      "accuracy": 0.4,
+      "completion_tokens_sum": 52646,
+      "completion_tokens_max": 3860,
+      "finish_reason": {
+        "stop": 60
+      },
+      "resumed": false
+    },
+    "Public_Health": {
+      "seconds": 954.5682575572282,
+      "prep_seconds": 0.56739417091012,
+      "num": 58,
+      "correct": 39,
+      "accuracy": 0.6724137931034483,
+      "completion_tokens_sum": 225669,
+      "completion_tokens_max": 32507,
+      "finish_reason": {
+        "stop": 55,
+        "length": 3
+      },
+      "resumed": false
+    },
+    "Sociology": {
+      "seconds": 53.607930643483996,
+      "prep_seconds": 1.0409624613821507,
+      "num": 54,
+      "correct": 28,
+      "accuracy": 0.5185185185185185,
+      "completion_tokens_sum": 32275,
+      "completion_tokens_max": 2517,
+      "finish_reason": {
+        "stop": 54
+      },
+      "resumed": false
+    }
+  },
+  "generation": {
+    "finish_reason": {
+      "stop": 1633,
+      "length": 96,
+      "error": 1
+    },
+    "prediction_none": 2,
+    "errors": 1,
+    "completion_tokens": {
+      "mean": 4008.1700404858298,
+      "median": 741,
+      "p90": 11662,
+      "p99": 32527,
+      "max": 32650,
+      "sum": 6930126
+    },
+    "prompt_tokens_mean": 672.3823019086177
+  },
+  "by_question_type": {
+    "multiple-choice": {
+      "num": 1730,
+      "correct": 925,
+      "accuracy": 0.5346820809248555
+    }
+  },
+  "by_difficulty": {
+    "Easy": {
+      "num": 528,
+      "correct": 338,
+      "accuracy": 0.6401515151515151
+    },
+    "Hard": {
+      "num": 401,
+      "correct": 163,
+      "accuracy": 0.40648379052369077
+    },
+    "Medium": {
+      "num": 801,
+      "correct": 424,
+      "accuracy": 0.529338327091136
+    }
+  },
+  "environment": {
+    "hostname": "adsl-ubuntu",
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_executable": "/data/jinagg/venv-mmdl/bin/python3",
+    "cwd": "/home/jinagg/MMDL",
+    "argv": [
+      "code/run_mmmu.py",
+      "--model_path",
+      "/data/jinagg/ckpt/offc1bs1_ft_merged",
+      "--data_root",
+      "/data/jinagg/hf_cache",
+      "--run_dir",
+      "/home/jinagg/MMDL/runs/pro_standard10_offc1bs1",
+      "--batch_mode",
+      "subject",
+      "--logprobs",
+      "5",
+      "--seed",
+      "3407",
+      "--temperature",
+      "0.7",
+      "--top_p",
+      "0.8",
+      "--top_k",
+      "20",
+      "--repetition_penalty",
+      "1.0",
+      "--presence_penalty",
+      "1.5",
+      "--max_new_tokens",
+      "32768",
+      "--min_pixels",
+      "auto",
+      "--max_pixels",
+      "auto",
+      "--max_model_len",
+      "32768",
+      "--gpu_memory_utilization",
+      "0.90",
+      "--benchmark",
+      "pro_standard10"
+    ],
+    "git_commit": "e867554b7e9fed536cd10af0289419ef049234e5",
+    "git_branch": "jina",
+    "git_dirty": true,
+    "packages": {
+      "vllm": "0.19.1",
+      "torch": "2.10.0+cu128",
+      "transformers": "5.18.0",
+      "qwen-vl-utils": "0.0.14",
+      "datasets": "5.0.1",
+      "flashinfer-python": "0.6.6",
+      "huggingface-hub": "1.33.0",
+      "tokenizers": "0.23.2",
+      "pillow": "12.3.0"
+    },
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "cuda_visible_devices": null,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "driver": "570.211.01",
+        "memory_total_mib": 24576
+      }
+    ],
+    "env_vars": {
+      "HF_HOME": "/data/jinagg/hf_cache",
+      "VLLM_WORKER_MULTIPROC_METHOD": "spawn"
+    },
+    "torch_devices": [
+      "NVIDIA GeForce RTX 3090"
+    ]
+  },
+  "started_at": "2026-11-24T16:02:07+09:00",
+  "finished_at": "2026-11-25T01:03:50+09:00",
+  "status": "completed"
+}
