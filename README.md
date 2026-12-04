@@ -73,4 +73,3 @@ bash scripts/reproduce.sh         # ViRL39K 받기 → 겹침 검사 → 풀이 
 ```
 
 베이스라인과 최종 모델은 같은 평가 코드(`code/run_mmmu.py`)와 같은 환경(`requirements.txt`)을 씁니다.
-이전에 main에 있던 자료(제출한 베이스라인 보고서, 도메인 데이터 SFT 실험의 코드와 결과)는 [`chaeeun` 브랜치](https://github.com/Chaeeun4/MMDL/tree/chaeeun)에 그대로 있습니다.
